@@ -151,9 +151,10 @@ the first release is the owner's explicit act.
 
 `lint.yml` is the static gate (no builds): the same contract check, the
 catalog/matrix resolution (all three planner formats, so the publish
-pipeline's expectation surfaces never rot unconsumed), a `ruby -c`
-sweep over every authored ruby file, and a parse pass over every
-authored YAML/JSON.
+pipeline's expectation surfaces never rot unconsumed; the
+explicit-version filter sample is read from the catalog, never
+hardcoded in the workflow), a `ruby -c` sweep over every authored ruby
+file, and a parse pass over every authored YAML/JSON.
 
 ## The inputs (all pinned, all verified)
 
@@ -278,8 +279,8 @@ macOS leg's unsigned path behaves when `APPLE_SIGNING_ENABLED` is
 unset):
 
 ```sh
-tools/build_runtime --julia 1.13.4
-stem=runtime-packages/tebako-runtime-$(cat VERSION)-julia-1.13.4-macos-arm64
+tools/build_runtime --julia 1.13.5
+stem=runtime-packages/tebako-runtime-$(cat VERSION)-julia-1.13.5-macos-arm64
 ci/check_pair_provenance.sh --exe "$stem" --card "$stem.contract.yaml" \
   --tfs "$(echo .build/downloads/tfs/*/tfs-*)" --image "$stem.tfs"
 export TEBAKO_RUNTIME_ROOT=runtime-packages
@@ -294,8 +295,8 @@ docker run --rm --platform linux/amd64 \
   -v "$PWD:/mnt/w" -w /mnt/w \
   ghcr.io/tamatebako/tpkg-builder-x86_64-linux-gnu:v1@sha256:6ab7d71bcae6b93bcba4e5201835d7135ee99b29f72755d7f4bb8f48b398ae90 \
   bash -c 'set -euo pipefail
-    tools/build_runtime --julia 1.13.4 --arch x86_64
-    stem=runtime-packages/tebako-runtime-$(cat VERSION)-julia-1.13.4-linux-gnu-x86_64
+    tools/build_runtime --julia 1.13.5 --arch x86_64
+    stem=runtime-packages/tebako-runtime-$(cat VERSION)-julia-1.13.5-linux-gnu-x86_64
     ci/check_pair_provenance.sh --exe "$stem" --card "$stem.contract.yaml" \
       --tfs "$(echo .build/downloads/tfs/*/tfs-*)" --image "$stem.tfs"
     export TEBAKO_RUNTIME_ROOT=runtime-packages

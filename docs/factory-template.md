@@ -420,8 +420,8 @@ template instances (php = source-build, julia = repack).
   `LINE_GRAMMAR_SOURCE` (never a second regex). The catalog starts at
   ONE version — the current stable at factory opening — and grows by
   contract edit.
-- php: plain `x.y.z`, catalog `[8.4.28]`, abi_line `8.4`. julia: plain
-  `x.y.z`, catalog `[1.13.4]`, abi_line `1.13`.
+- php: plain `x.y.z`, catalog `[8.4.29, 8.5.14, 8.6.1]`, abi_line `8.4`.
+  julia: plain `x.y.z`, catalog `[1.13.5]`, abi_line `1.13`.
 
 ### 3.7 The abi facet (conditional)
 

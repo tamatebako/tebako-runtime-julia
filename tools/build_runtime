@@ -68,7 +68,7 @@
 # assemble/pack · 141/143 boot smoke (tools/boot_smoke).
 #
 # Usage:
-#   tools/build_runtime --julia 1.13.4 [--output PATH] [--prefix DIR]
+#   tools/build_runtime --julia 1.13.5 [--output PATH] [--prefix DIR]
 #                       [--tebako-version X.Y.Z] [--src-mirror URL]
 #                       [--link-unit-release TAG] [--link-unit-pid PID]
 #                       [--arch ARCH]
@@ -93,7 +93,7 @@ options = {
 
 parser = OptionParser.new do |opts|
   opts.banner = "Usage: tools/build_runtime [options]"
-  opts.on("--julia VERSION", "julia version to build (e.g. 1.13.4), required") { |v| options[:julia] = v }
+  opts.on("--julia VERSION", "julia version to build (e.g. 1.13.5), required") { |v| options[:julia] = v }
   opts.on("-o", "--output PATH", "Output runtime package path " \
                                  "(default: runtime-packages/tebako-runtime-<tebako>-julia-<jv>-<triplet>)") do |v|
     options[:output] = v
