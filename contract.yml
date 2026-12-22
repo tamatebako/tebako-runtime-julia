@@ -112,6 +112,6 @@ release_tooling: "v0.5.3"
 #   full    — the tip of every supported line
 #   tidy    — the primary smoke set
 julia:
-  catalog: ["1.13.4"]
-  full: ["1.13.4"]
-  tidy: ["1.13.4"]
+  catalog: ["1.13.5"]
+  full: ["1.13.5"]
+  tidy: ["1.13.5"]
