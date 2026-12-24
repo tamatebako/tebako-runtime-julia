@@ -38,6 +38,22 @@ payloads:
         sha256: 647867d63747329904a67e9850915e0d5cff583c50061001955444a88cea51e8
     release:
       ref: tfs:github:tamatebako/tebako-runtime-julia:v0.1.0
+  - version: 1.13.5-0.1.1
+    platforms:
+      aarch64-macos:
+        artifact: tebako-runtime-0.1.1-julia-1.13.5-macos-arm64.tfs
+        sha256: 9ea1e38876495fcc4ef15e2abeb3736222504d62ce74ec868bea0b000f570039
+      x86_64-linux-gnu:
+        artifact: tebako-runtime-0.1.1-julia-1.13.5-linux-gnu-x86_64.tfs
+        sha256: 02f1e591be687e17cc6f1680d064e4c3dd2dcfaf08167caf44d05133d4dc6ece
+      x86_64-macos:
+        artifact: tebako-runtime-0.1.1-julia-1.13.5-macos-x86_64.tfs
+        sha256: 4c111f7d9fb77e9474850bd4b622bca4da60057c1ef96a55c3bd47d1df25f459
+      x86_64-windows-ucrt:
+        artifact: tebako-runtime-0.1.1-julia-1.13.5-windows-ucrt64.tfs
+        sha256: f201c720cf05e287698375238d3a375ee7e550ea762bc4d6c6ffcf3661f94750
+    release:
+      ref: tfs:github:tamatebako/tebako-runtime-julia:v0.1.1
   engine: julia
   implementation: julia
-  default: 1.13.4-0.1.0
+  default: 1.13.5-0.1.1
