@@ -86,7 +86,7 @@ container_digests:
 # the mkimage re-serialization carries: identity.era (the spec-18 field
 # this factory's manifests emit) entered the tpkg model at v2.8.69 — an
 # older pin would silently drop it from the packed image.
-link_unit_release: "v2.8.83"
+link_unit_release: "v2.8.109"
 
 # The release machinery pin: tamatebako/tebako-release-tooling is the
 # single owner of the publish/sign/audit machinery (ecosystem invariant
