@@ -41,6 +41,18 @@ require "tebako_julia_builder"
 # ships no flavor lines and no DLL facet, so the defaults carry those
 # axes.
 class JuliaReleaseAdapter < TebakoRelease::Adapter
+  # The additive capabilities line of a manifest entry (spec 13 §2a,
+  # tebako#1347). Fixed vocabulary only: `jit` (Julia's LLVM JIT is the
+  # execution engine), `musl` on a musl triplet, and `windows_signed`
+  # when the windows leg ran armed (spec 34 §4's repo variable).
+  def capabilities(version:, platform_id:)
+    _ = version
+    caps = ["jit"]
+    caps << "musl" if platform_id.include?("musl")
+    caps << "windows_signed" if platform_id.start_with?("windows") && ENV["WINDOWS_SIGNING_ENABLED"] == "true"
+    caps
+  end
+
   # The package-name grammar's version capture (x.y.z — plain).
   # LINE_GRAMMAR_SOURCE, never LINE_PATTERN.source: the gem's parse
   # wraps the source in its own \A…\z and numbers the captures, so an
