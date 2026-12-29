@@ -65,7 +65,12 @@ coordinator. Stages:
    every served name (`tebako-release sign`, spec 09 §5), and attests
    the bytes (SLSA L3, `actions/attest-build-provenance`). A re-run of
    a failed publish leg is a minutes-long download + upload, never a
-   rebuild.
+   rebuild. The shard's additive `capabilities` array (spec 13 §2a,
+   tebako#1347) is declared by `scripts/release_adapter.rb`: `jit`
+   (Julia's LLVM JIT) on every leg, `musl` on a musl triplet, and
+   `windows_signed` on the windows leg when `WINDOWS_SIGNING_ENABLED=true`
+   arms the Authenticode lane (spec 34 §4 — the same repo variable the
+   publish upload step receives).
 6. **verify** — the terminal aggregate and the branch-protection gate.
    The build legs are a dynamic matrix whose check names shift with the
    catalog, so protection pins this job's stable check name; on
@@ -137,7 +142,10 @@ the contract path, runs `signtool verify /pa /v` +
 **re-anchors the exe `.sha256` sidecar to the SIGNED bytes**
 (sign-then-hash, the macOS arm's idiom). The provenance gate's PE arm
 mirrors the Mach-O arm: armed anchors the signed bytes + the
-signature; gate-off keeps the byte anchor.
+signature; gate-off keeps the byte anchor. The same
+`WINDOWS_SIGNING_ENABLED` value flows into the publish upload step so
+the rendered shard's `capabilities` array declares `windows_signed`
+only when the launcher was actually signed (spec 13 §2a).
 
 The **coordinator** (`publish.yml`, dispatch-only, `publish` default
 false) fans out to `_build-platform.yml` per platform and keeps ONE
