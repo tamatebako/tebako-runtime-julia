@@ -64,7 +64,7 @@ container_version: "v1"
 #     "https://ghcr.io/v2/tamatebako/tpkg-builder-<triplet>/manifests/<tag>" | grep -i docker-content-digest
 container_digests:
   tpkg-builder-x86_64-linux-gnu:
-    amd64: "sha256:6bbc207939a133516ccc05688923e2bdc897b10ab090860100bcbcaf10501565"
+    amd64: "sha256:46e863eadeee7137e4a329df88125b8dd2ac3ca3ee4b8100b7ba2500be6901c8"
 
 # The published link-unit pin: the tamatebako/tebako release whose
 # prebuilt assets the legs CONSUME as downloads instead of building from
